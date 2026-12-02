@@ -87,8 +87,8 @@ const priceSet = new Set(F.prices);
 const compareSet = new Set(F.compareAtPrices || []);
 const curRe = CUR === "₹" ? "(?:₹|Rs\\.?|INR)" : esc(CUR);
 const seenMoney = new Map();
-for (const m of text.matchAll(new RegExp(`${curRe}\\s?([\\d,]+)`, "g"))) {
-  const n = parseInt(m[1].replace(/,/g, ""), 10);
+for (const m of text.matchAll(new RegExp(`${curRe}\\s?(\\d[\\d,]*(?:\\.\\d{1,2})?)`, "g"))) {
+  const n = Math.round(parseFloat(m[1].replace(/,/g, "")) * 100) / 100;
   if (!Number.isFinite(n)) continue;
   if (!seenMoney.has(n)) seenMoney.set(n, { count: 0, at: m.index });
   seenMoney.get(n).count++;
@@ -97,7 +97,7 @@ for (const [n, info] of [...seenMoney].sort((a, b) => a[0] - b[0])) {
   if (priceSet.has(n)) { out.pass.push(`${CUR}${n}: live variant price (x${info.count})`); continue; }
   if (compareSet.has(n)) { out.pass.push(`${CUR}${n}: live compare-at (struck) price (x${info.count})`); continue; }
   const sums = [];
-  for (const a of F.prices) for (const b of F.prices) if (a + b === n) sums.push(`${a}+${b}`);
+  for (const a of F.prices) for (const b of F.prices) if (Math.round((a + b) * 100) === Math.round(n * 100)) sums.push(`${a}+${b}`);
   if (sums.length) { out.pass.push(`${CUR}${n}: sum of two variants (${sums[0]}) (x${info.count})`); continue; }
   out.fail.push({ what: `${CUR}${n} is not a live price`, n: info.count, ctx: ctx(info.at) });
 }
@@ -216,7 +216,12 @@ for (const [re, label] of SPEC)
     const k = `${label}: ${m[0].trim()}`;
     spec.set(k, (spec.get(k) || 0) + 1);
   }
-for (const [k, n] of spec) out.unverified.push(`${k} (x${n}): not in store data, confirm with the brand`);
+const vNames = new Set(F.variantTitles.map((v) => norm(v).replace(/ /g, "")));
+for (const [k, n] of spec) {
+  const val = norm(k.split(": ")[1]).replace(/ /g, "");
+  if (k.startsWith("pack size") && vNames.has(val)) { out.pass.push(`${k}: a variant name (x${n})`); continue; }
+  out.unverified.push(`${k} (x${n}): not in store data, confirm with the brand`);
+}
 
 // report
 const W = 76;

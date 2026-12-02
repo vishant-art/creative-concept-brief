@@ -128,7 +128,8 @@ const readSpecs = (body) => {
 };
 
 // normalise
-const money = (v) => Math.round(parseFloat(v));
+// Keep cents: rounding $12.49 to 12 would let a wrong "$12.99" pass factcheck.
+const money = (v) => Math.round(parseFloat(v) * 100) / 100;
 const products = raw.map((p) => {
   const variants = (p.variants || []).map((v) => ({
     title: v.title,
@@ -197,17 +198,18 @@ fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
 
 // report
 const W = 72;
+const fm = (n) => (Number.isInteger(n) ? n : n.toFixed(2));
 console.log("=".repeat(W));
 console.log(`TRUTH FILE  ${out.brand}   ${out.pulledAt.slice(0, 16).replace("T", " ")}`);
 console.log("=".repeat(W));
 for (const p of products) {
-  const band = p.priceMin === p.priceMax ? `${CUR}${p.priceMin}` : `${CUR}${p.priceMin}-${p.priceMax}`;
+  const band = p.priceMin === p.priceMax ? `${CUR}${fm(p.priceMin)}` : `${CUR}${fm(p.priceMin)}-${fm(p.priceMax)}`;
   console.log(`  ${p.title.slice(0, 44).padEnd(46)} ${band.padStart(13)}  ${p.variantCount}v`);
 }
 if (missing.length) console.log(`\n  MISSING HANDLES: ${missing.join(", ")}`);
 console.log("-".repeat(W));
 console.log(`  ${products.length} products, ${allVariants.length} variants, ` +
-            `${facts.prices.length} distinct prices, ${CUR}${facts.priceMin}-${facts.priceMax}`);
+            `${facts.prices.length} distinct prices, ${CUR}${fm(facts.priceMin)}-${fm(facts.priceMax)}`);
 if (facts.outOfStockVariants.length)
   console.log(`  out of stock: ${facts.outOfStockVariants.length} variants (do not build ads on these)`);
 console.log(`  written to ${outPath}`);

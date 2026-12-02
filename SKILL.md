@@ -19,7 +19,7 @@ Do not use it for static ads or for strategy decks with no shoot attached.
 
 ## Inputs you need
 
-1. The brand's store domain (Shopify stores expose a public catalogue; others: a saved product list).
+1. The brand's store domain (most Shopify stores expose a public catalogue; if the store blocks it or is not Shopify, save a product list as JSON and use `--input`).
 2. The product or products the ad is about, and whether they are in stock.
 3. At least one reference ad per concept that you have actually watched (see step 2).
 4. The speaker, if known: language (English, Hindi, Hinglish, etc.) and speaking pace.
@@ -52,7 +52,7 @@ For each concept, find a real ad in the Meta Ad Library (or TikTok Creative Cent
 - Runtime in seconds
 - What happens second by second, written from watching it
 
-Download the video and watch it frame by frame (yt-dlp works on most Ad Library video URLs; otherwise save the video file from the page). Do not judge an ad from its thumbnail or from the first frame.
+Download the video and watch it frame by frame (try yt-dlp on the Ad Library video URL; if it fails, save the video file from the page). Do not judge an ad from its thumbnail or from the first frame.
 
 Why: a reference you did not watch leads to a concept built on a guess. Days live is the best free signal that an ad works, since brands do not keep paying for losers. Every claim about a competitor ad must carry its Ad Library ID so anyone can check it.
 
@@ -68,7 +68,7 @@ Before any table, write what the person on camera says, as plain paragraphs, the
 
 Read it aloud. If you stumble, the creator will too.
 
-Then size it to the runtime. Example pace: about 4.4 words a second in English and about 3.7 in Hinglish for a calm speaker; measure your own speaker from one of their existing videos (word count divided by seconds of speech). A 30 second ad at 4 words a second holds about 120 words, minus pauses and the end card.
+Then size it to the runtime. Example pace: about 3 words a second in English for a calm speaker (180 a minute), a little faster in Hinglish; measure your own speaker from one of their existing videos (word count divided by seconds of speech). A 30 second ad at 3 words a second holds about 90 words, minus pauses and the end card.
 
 Why: scripts written as beats in a table read like a list of slogans when spoken. Clients reject them as "standalone words, not a person talking". Paragraphs first, table second, fixes it.
 
@@ -147,7 +147,7 @@ Two positive signals: quoted lines and hard numbers. Example from a calibration 
   - "This is my cheek six weeks ago. This is today."
   - "I spent ₹799 on one bottle and I'm still on it."
   - "I didn't believe the reviews either, so I took a photo on day one."
-- **Spoken script (draft as paragraph)**: "This is my cheek six weeks ago, and this is today. I'm not wearing any makeup, so you can see it. I started this Vitamin C Serum because the spot from a pimple last year just wasn't going, and I took a photo on day one because honestly I didn't believe the reviews. It's ₹799, I've used it every night, and I'm still on the same bottle. If you've got a mark that won't fade, try it for six weeks and take your own photo."  (about 85 words, about 21 s at 4 words a second)
+- **Spoken script (draft as paragraph)**: "This is my cheek six weeks ago, and this is today. I'm not wearing any makeup, so you can see it. I started this Vitamin C Serum because the spot from a pimple last year just wasn't going, and I took a photo on day one because honestly I didn't believe the reviews. It's ₹799, I've used it every night, and I'm still on the same bottle. If you've got a mark that won't fade, try it for six weeks and take your own photo."  (about 85 words: at 3 words a second that is about 28 s, longer than the 21 s of speech in the shot table, so cut about 20 words before the shoot, for example the makeup line and "because honestly I didn't believe the reviews")
 - **Shot table**:
 
 | Time | Beat | Visual | On-screen text | Audio |
